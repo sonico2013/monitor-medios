@@ -571,7 +571,7 @@
       mostrarToast('Nota agregada correctamente al reporte');
     });
 
-    // Copiar reporte en texto listo para WhatsApp o Mail (usando execCommand por compatibilidad iFrame)
+    // Copiar reporte en texto listo para WhatsApp o Mail
     document.getElementById('btnExportarResumen').addEventListener('click', () => {
       const titulo = document.getElementById('tituloReporte').innerText.trim();
       const corte = document.getElementById('subtituloCorte').innerText.trim();
