@@ -1,76 +1,165 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor de Medios — Plataforma de Clipping y Reportes Institucionales</title>
+  <title>Monitor de Medios & Gestión — OSEP Mendoza</title>
   <!-- Tailwind CSS -->
-<!-- ... existing code ... -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos de impresión para exportar a PDF limpio */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- Barra de navegación superior -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
           M
         </div>
         <div>
           <span class="font-bold text-slate-900 tracking-tight text-base sm:text-lg block leading-none">Monitor de Medios</span>
-          <span id="subtituloNavbar" contenteditable="true" class="text-xs text-slate-500 font-medium outline-none focus:bg-brand-50 rounded px-1 -mx-1">Clipping y Reportes Institucionales</span>
+          <span class="text-xs text-slate-500 font-medium">Mendoza · OSEP, Salud & Farmacias</span>
         </div>
       </div>
 
       <!-- Acciones rápidas -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btnNuevoRegistro" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btnNuevoRegistro" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           <span>Agregar nota</span>
         </button>
-        <button id="btnExportarResumen" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Copiar reporte formateado al portapapeles">
+        <button id="btnExportarResumen" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer" title="Copiar reporte formateado al portapapeles">
           <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
-          <span class="hidden sm:inline">Copiar texto</span>
+          <span class="hidden sm:inline">Copiar reporte</span>
         </button>
-        <button id="btnExportarJson" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer" title="Descargar archivo de reporte (.json) para compartir">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span class="hidden lg:inline">Guardar archivo</span>
-        </button>
-        <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer" title="Cargar archivo de reporte (.json)">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-          <span class="hidden lg:inline">Abrir archivo</span>
-          <input type="file" id="inputImportarJson" accept=".json" class="hidden" />
-        </label>
-        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer" title="Imprimir o guardar como PDF">
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium transition cursor-pointer" title="Imprimir o guardar como PDF">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          <span class="hidden md:inline">PDF</span>
+          <span class="hidden md:inline">PDF / Imprimir</span>
         </button>
       </div>
     </div>
   </header>
-<!-- ... existing code ... -->
+
+  <!-- Toast / Notificación flotante (sin alert()) -->
+  <div id="toastNotificacion" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastTexto">Acción completada</span>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
     <!-- Encabezado editable del corte informativo -->
     <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm print-shadow-none">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-100">
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-semibold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-            <span id="etiquetaOrganismo" contenteditable="true" class="outline-none">Institución / Organismo Monitoreado</span>
+            Boletín de Monitoreo Diario
           </div>
           <h1 id="tituloReporte" contenteditable="true" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight outline-none focus:bg-brand-50/50 rounded-lg px-1 -mx-1">
-            Reporte Diario de Monitoreo de Medios y Agenda Pública
+            Reporte de Monitoreo de Medios y Gestión — OSEP Mendoza
           </h1>
           <p id="subtituloCorte" contenteditable="true" class="text-sm text-slate-500 outline-none focus:bg-brand-50/50 rounded-lg px-1 -mx-1">
-            Corte informativo: Jueves 10 de diciembre de 2026 — 12:30 h · Diarios provinciales, portales regionales, Boletín Oficial y redes sociales
+            Corte informativo: Jueves 10 de diciembre de 2026 — 13:19 h · Diarios provinciales, departamentales, Boletín Oficial, COMPR.AR y CAFARMEN
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 no-print">
-          <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200">✏️ Hacé clic en textos para editar</span>
-          <button id="btnLimpiarReporte" class="px-3 py-1.5 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 font-sans font-semibold transition cursor-pointer" title="Vaciar notas para iniciar un reporte nuevo desde cero">
-            Nuevo reporte en blanco
-          </button>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 no-print">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200">✏️ Hacé clic en los títulos para editarlos</span>
         </div>
       </div>
 
       <!-- KPIs Dinámicos -->
-<!-- ... existing code ... -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Noticias</span>
+          <div id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 font-mono">0</div>
+          <span class="text-xs text-slate-500 mt-1 block">Registradas en el corte</span>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+          <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Tono Positivo / Gestión</span>
+          <div id="kpiPositivas" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1 font-mono">0</div>
+          <span class="text-xs text-emerald-700/80 mt-1 block">Hitos, obras y premios</span>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
+          <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">Informativo / Operativo</span>
+          <div id="kpiNeutras" class="text-2xl sm:text-3xl font-extrabold text-amber-800 mt-1 font-mono">0</div>
+          <span class="text-xs text-amber-700/80 mt-1 block">Normativa, recetas y licitaciones</span>
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80">
+          <span class="text-xs font-semibold text-rose-700 uppercase tracking-wider">Alerta / Reclamo</span>
+          <div id="kpiAlertas" class="text-2xl sm:text-3xl font-extrabold text-rose-800 mt-1 font-mono">0</div>
+          <span class="text-xs text-rose-700/80 mt-1 block">Demoras, costos o conflictos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gráfico de distribución por eje temático + Resumen ejecutivo -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Distribución visual por eje -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm print-shadow-none flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Distribución por eje temático</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Se recalcula automáticamente con las notas cargadas.</p>
+          <div id="contenedorBarrasEjes" class="mt-5 space-y-3.5">
+            <!-- Barras generadas por JS -->
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Cobertura regional y provincial</span>
+          <span id="contadorMediosUnicos" class="font-mono font-semibold text-slate-700">0 fuentes activas</span>
+        </div>
+      </div>
+
+      <!-- Síntesis Ejecutiva Editable -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm print-shadow-none">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Síntesis Ejecutiva del Día</h2>
+            <p class="text-xs text-slate-500">Podés editar este texto directamente antes de exportar o imprimir.</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 no-print">Editable</span>
+        </div>
         <div id="sintesisEjecutiva" contenteditable="true" class="prose prose-sm max-w-none text-slate-700 space-y-2.5 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 outline-none focus:border-brand-600 leading-relaxed">
-          <p><strong>1. Agenda institucional y gestión:</strong> Principales repercusiones en diarios provinciales y portales digitales sobre anuncios oficiales, convenios y programas vigentes.</p>
-          <p><strong>2. Presupuesto, compras y normativa:</strong> Seguimiento de publicaciones en Boletín Oficial, licitaciones públicas y ejecución presupuestaria.</p>
-          <p><strong>3. Cobertura territorial y reclamos:</strong> Relevamiento de medios departamentales y demandas vecinales o sectoriales en agenda.</p>
+          <p><strong>1. Receta digital ALMA vigente para Novo Nordisk:</strong> Desde hoy 10 de diciembre finalizó la prórroga del Plan 98 en farmacias; los afiliados deben presentar la receta renovada por el bot ALMA o Mi OSEP.</p>
+          <p><strong>2. Financiamiento y retenciones municipales:</strong> El Ejecutivo giró $60.000 millones en coparticipación aplicando las retenciones regulares de aportes de obra social (OSEP), según publicó Diario El Sol.</p>
+          <p><strong>3. Compras públicas y Boletín Oficial:</strong> Se ejecutaron las aperturas matutinas de prótesis en COMPR.AR OSEP y el acto de Subastas (EX-2026-06961835), quedando en agenda las suturas quirúrgicas para mañana 11/12.</p>
         </div>
       </div>
     </section>
@@ -88,10 +177,10 @@
         <div class="lg:col-span-3">
           <select id="filtroZona" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-600">
             <option value="TODAS">Todas las zonas / fuentes</option>
-            <option value="Provincial / Nacional">Provincial / Nacional</option>
-            <option value="Regional / Departamental">Regional / Departamental</option>
-            <option value="Oficial / Boletín / Compras">Oficial / Boletín / Compras</option>
-            <option value="Redes Sociales / Digital">Redes Sociales / Digital</option>
+            <option value="Provincial">Provincial (Gran Mendoza)</option>
+            <option value="Sur (San Rafael / Malargüe / Alvear)">Sur (San Rafael / Malargüe / Alvear)</option>
+            <option value="Este y Norte (San Martín / Lavalle)">Este y Norte (San Martín / Lavalle)</option>
+            <option value="Oficial / Compras / Farmacias">Oficial / Boletín / COMPR.AR / CAFARMEN</option>
           </select>
         </div>
 
@@ -99,119 +188,232 @@
         <div class="lg:col-span-3">
           <select id="filtroEje" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-600">
             <option value="TODOS">Todos los ejes temáticos</option>
-            <option value="Gestión Institucional">Gestión Institucional</option>
-            <option value="Servicios y Prestaciones">Servicios y Prestaciones</option>
-            <option value="Economía y Presupuesto">Economía y Presupuesto</option>
-            <option value="Normativa y Boletín Oficial">Normativa y Boletín Oficial</option>
-            <option value="Reclamos y Conflictos">Reclamos y Conflictos</option>
+            <option value="Medicamentos y Farmacias">Medicamentos y Farmacias</option>
+            <option value="Gestión y Finanzas OSEP">Gestión y Finanzas OSEP</option>
+            <option value="Compras y Boletín Oficial">Compras y Boletín Oficial</option>
+            <option value="Hospitales El Carmen y Fleming">Hospitales El Carmen y Fleming</option>
+            <option value="Reclamos Regionales">Reclamos Regionales</option>
           </select>
         </div>
 
         <!-- Filtro Tono -->
-<!-- ... existing code ... -->
+        <div class="lg:col-span-2">
+          <select id="filtroTono" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-600">
+            <option value="TODOS">Todos los tonos</option>
+            <option value="Positivo">Positivo / Gestión</option>
+            <option value="Informativo">Informativo</option>
+            <option value="Alerta">Alerta / Reclamo</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listado / Matriz de Noticias -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+      <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-slate-900">Matriz de Cobertura Periodística y Oficial</h2>
+        <span id="contadorResultados" class="text-xs font-mono text-slate-500">Mostrando 0 registros</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono text-slate-500 uppercase">
+              <th class="py-3.5 px-4">Fecha</th>
+              <th class="py-3.5 px-4">Medio / Fuente</th>
+              <th class="py-3.5 px-4">Zona</th>
+              <th class="py-3.5 px-4">Eje Temático</th>
+              <th class="py-3.5 px-4">Titular y Síntesis</th>
+              <th class="py-3.5 px-4">Tono</th>
+              <th class="py-3.5 px-4 text-right no-print">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaNoticiasBody" class="divide-y divide-slate-200 text-sm">
+            <!-- Filas renderizadas dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal para agregar nueva noticia -->
+  <div id="modalAgregar" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Agregar nota al reporte</h3>
+        <button id="btnCerrarModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="formNuevaNota" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha</label>
+            <input type="text" id="formFecha" value="10/12/2026" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Medio o Fuente</label>
+            <input type="text" id="formMedio" placeholder="Ej: Diario UNO, Los Andes..." required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Zona / Alcance</label>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Zona</label>
             <select id="formZona" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="Provincial / Nacional">Provincial / Nacional</option>
-              <option value="Regional / Departamental">Regional / Departamental</option>
-              <option value="Oficial / Boletín / Compras">Oficial / Boletín / Compras</option>
-              <option value="Redes Sociales / Digital">Redes Sociales / Digital</option>
+              <option value="Provincial">Provincial</option>
+              <option value="Sur (San Rafael / Malargüe / Alvear)">Sur</option>
+              <option value="Este y Norte (San Martín / Lavalle)">Este y Norte</option>
+              <option value="Oficial / Compras / Farmacias">Oficial / Compras</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Eje Temático</label>
             <select id="formEje" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="Gestión Institucional">Gestión Institucional</option>
-              <option value="Servicios y Prestaciones">Servicios y Prestaciones</option>
-              <option value="Economía y Presupuesto">Economía y Presupuesto</option>
-              <option value="Normativa y Boletín Oficial">Normativa y Boletín Oficial</option>
-              <option value="Reclamos y Conflictos">Reclamos y Conflictos</option>
+              <option value="Medicamentos y Farmacias">Medicamentos y Farmacias</option>
+              <option value="Gestión y Finanzas OSEP">Gestión y Finanzas OSEP</option>
+              <option value="Compras y Boletín Oficial">Compras y Boletín Oficial</option>
+              <option value="Hospitales El Carmen y Fleming">Hospitales El Carmen y Fleming</option>
+              <option value="Reclamos Regionales">Reclamos Regionales</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Tono</label>
-<!-- ... existing code ... -->
+            <select id="formTono" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Informativo">Informativo</option>
+              <option value="Positivo">Positivo / Gestión</option>
+              <option value="Alerta">Alerta / Reclamo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Titular</label>
+          <input type="text" id="formTitular" placeholder="Titular de la publicación..." required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Resumen / Detalle clave</label>
+          <textarea id="formDetalle" rows="2" placeholder="Síntesis breve de la noticia..." required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Enlace (URL opcional)</label>
+          <input type="url" id="formUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelarModal" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold cursor-pointer">Guardar en el reporte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    // Ejemplos iniciales genéricos (editables o reemplazables con "Nuevo reporte en blanco")
+    // Base inicial precargada con las notas verificadas del monitoreo de Mendoza y OSEP
     const datosIniciales = [
       {
         id: 1,
         fecha: "10/12/2026",
-        medio: "Diario Provincial",
-        zona: "Provincial / Nacional",
-        eje: "Economía y Presupuesto",
-        titular: "Distribución de partidas presupuestarias y ejecución financiera del cierre de ejercicio",
-        detalle: "Cobertura sobre asignación de recursos, retenciones regulares y metas de equilibrio fiscal.",
+        medio: "Diario El Sol",
+        zona: "Provincial",
+        eje: "Gestión y Finanzas OSEP",
+        titular: "Mendoza repartirá $60.000 millones a los municipios y aplicará retenciones por deudas y aportes de obra social",
+        detalle: "El giro de coparticipación incluye las retenciones regulares correspondientes a aportes previsionales y de OSEP.",
         tono: "Informativo",
-        url: ""
+        url: "https://www.elsol.com.ar/mendoza/mendoza-repartira-60-000-millones-a-los-municipios-y-aplicara-retenciones-por-deudas/"
       },
       {
         id: 2,
         fecha: "10/12/2026",
-        medio: "Boletín Oficial / Compras",
-        zona: "Oficial / Boletín / Compras",
-        eje: "Normativa y Boletín Oficial",
-        titular: "Publicación de llamados licitatorios y resoluciones administrativas vigentes",
-        detalle: "Actos oficiales de contratación de insumos, equipamiento y servicios publicados en la edición del día.",
-        tono: "Positivo",
-        url: ""
+        medio: "CAFARMEN / OSEP",
+        zona: "Oficial / Compras / Farmacias",
+        eje: "Medicamentos y Farmacias",
+        titular: "Rige plenamente la receta digital vía bot ALMA para productos de Novo Nordisk",
+        detalle: "Tras vencer ayer la prórroga del Plan 98, las farmacias exigen la receta actualizada en Mi OSEP / ALMA.",
+        tono: "Informativo",
+        url: "https://cafarmen.org.ar/prorroga-hasta-el-09-12-para-dispensar-productos-novo-nordisk-en-osep/"
       },
       {
         id: 3,
         fecha: "10/12/2026",
-        medio: "Portal Regional",
-        zona: "Regional / Departamental",
-        eje: "Servicios y Prestaciones",
-        titular: "Operativos territoriales y actualización de canales digitales de atención al ciudadano",
-        detalle: "Difusión de nuevos turnos online, autogestión y atención descentralizada en departamentos.",
+        medio: "COMPR.AR OSEP",
+        zona: "Oficial / Compras / Farmacias",
+        eje: "Compras y Boletín Oficial",
+        titular: "Completadas las aperturas matutinas de prótesis de hombro, cabezal neuroquirúrgico y sillas de ruedas",
+        detalle: "Dirección General ejecutó las contrataciones directas previstas a las 07:00 h; mañana 11/12 abren suturas quirúrgicas.",
         tono: "Positivo",
-        url: ""
+        url: "https://comprarosep.mendoza.gov.ar/"
       },
       {
         id: 4,
-        fecha: "09/12/2026",
-        medio: "Medio Departamental",
-        zona: "Regional / Departamental",
-        eje: "Reclamos y Conflictos",
-        titular: "Pedidos vecinales y sectoriales por demoras en prestaciones y costos operativos",
-        detalle: "Relevamiento de planteos locales y seguimiento de mesas de diálogo institucional.",
+        fecha: "10/12/2026",
+        medio: "Boletín Oficial Mendoza",
+        zona: "Oficial / Compras / Farmacias",
+        eje: "Compras y Boletín Oficial",
+        titular: "Vigencia de llamado para efectores de OSEP (Ed. 32.733) y acto en Oficina de Subastas (EX-2026-06961835)",
+        detalle: "Abastecimiento destinado a hospitales propios de la obra social y ejecución de subasta oficial a las 10:00 h.",
+        tono: "Informativo",
+        url: "https://boe.mendoza.gov.ar/default/public/publico/verpdf/32733"
+      },
+      {
+        id: 5,
+        fecha: "07/12/2026",
+        medio: "Diario San Rafael",
+        zona: "Sur (San Rafael / Malargüe / Alvear)",
+        eje: "Reclamos Regionales",
+        titular: "Leches medicamentosas: aumentaron los reclamos y Mendoza busca adherir a la ley",
+        detalle: "Proyecto legislativo alcanza a OSEP, obras sociales y prepagas tras suba del 76% en denuncias por falta de cobertura.",
         tono: "Alerta",
-        url: ""
+        url: "https://diariosanrafael.com.ar/leches-medicamentosas-aumentaron-los-reclamos-y-mendoza-busca-adherir-a-la-ley/"
+      },
+      {
+        id: 6,
+        fecha: "04/12/2026",
+        medio: "Diario San Rafael",
+        zona: "Sur (San Rafael / Malargüe / Alvear)",
+        eje: "Medicamentos y Farmacias",
+        titular: "Fin del troquel en medicamentos: farmacéuticos advierten que la eliminación total en enero es inviable",
+        detalle: "Prevén una transición escalonada en Mendoza junto con la migración al nuevo portal de validación IMED.",
+        tono: "Alerta",
+        url: "https://diariosanrafael.com.ar/fin-del-troquel-en-medicamentos-farmaceuticos-advierten-que-la-eliminacion-total-en-enero-es-inviable-y-preven-una-transicion-gradual/"
+      },
+      {
+        id: 7,
+        fecha: "03/12/2026",
+        medio: "MDZ Online / Media Mendoza",
+        zona: "Sur (San Rafael / Malargüe / Alvear)",
+        eje: "Hospitales El Carmen y Fleming",
+        titular: "Trasladaron en helicóptero a un paciente grave de OSEP desde San Rafael al Hospital El Carmen",
+        detalle: "Operativo sanitario de alta complejidad desde el Hospital Schestakow hacia el efector de OSEP en Godoy Cruz.",
+        tono: "Positivo",
+        url: "https://mediamendoza.com/san_rafael/255367-Traslado-de-urgencia-desde-el-Schestakow-un-paciente-fue-derivado-en-helicoptero-a-Mendoza"
+      },
+      {
+        id: 8,
+        fecha: "04/11/2026",
+        medio: "Diario Este Online",
+        zona: "Este y Norte (San Martín / Lavalle)",
+        eje: "Medicamentos y Farmacias",
+        titular: "OSEP actualiza la modalidad de provisión de medicamentos de Novo Nordisk y retiro oncológico en farmacias",
+        detalle: "Cobertura territorial en San Martín y Zona Este sobre gestión digital de recetas especiales.",
+        tono: "Positivo",
+        url: "https://www.esteonline.com.ar/nota_16499.php"
       }
     ];
 
-    const CLAVE_STORAGE = 'monitor_medios_general_v1';
-
     // Estado de la aplicación con persistencia local
-    let estadoApp = JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || {
-      organismo: 'Institución / Organismo Monitoreado',
-      subtituloNavbar: 'Clipping y Reportes Institucionales',
-      titulo: 'Reporte Diario de Monitoreo de Medios y Agenda Pública',
-      corte: 'Corte informativo: Jueves 10 de diciembre de 2026 — 12:30 h · Diarios provinciales, portales regionales, Boletín Oficial y redes sociales',
-      sintesis: `<p><strong>1. Agenda institucional y gestión:</strong> Principales repercusiones en diarios provinciales y portales digitales sobre anuncios oficiales, convenios y programas vigentes.</p><p><strong>2. Presupuesto, compras y normativa:</strong> Seguimiento de publicaciones en Boletín Oficial, licitaciones públicas y ejecución presupuestaria.</p><p><strong>3. Cobertura territorial y reclamos:</strong> Relevamiento de medios departamentales y demandas vecinales o sectoriales en agenda.</p>`,
-      noticias: datosIniciales
-    };
+    let noticias = JSON.parse(localStorage.getItem('monitor_medios_osep_v1')) || datosIniciales;
 
     function guardarEstado() {
       try {
-        estadoApp.organismo = document.getElementById('etiquetaOrganismo').innerText.trim();
-        estadoApp.subtituloNavbar = document.getElementById('subtituloNavbar').innerText.trim();
-        estadoApp.titulo = document.getElementById('tituloReporte').innerText.trim();
-        estadoApp.corte = document.getElementById('subtituloCorte').innerText.trim();
-        estadoApp.sintesis = document.getElementById('sintesisEjecutiva').innerHTML;
-        localStorage.setItem(CLAVE_STORAGE, JSON.stringify(estadoApp));
+        localStorage.setItem('monitor_medios_osep_v1', JSON.stringify(noticias));
       } catch (e) {
         console.warn('No se pudo guardar en localStorage', e);
       }
-    }
-
-    function aplicarTextosGuardados() {
-      document.getElementById('etiquetaOrganismo').innerText = estadoApp.organismo;
-      document.getElementById('subtituloNavbar').innerText = estadoApp.subtituloNavbar;
-      document.getElementById('tituloReporte').innerText = estadoApp.titulo;
-      document.getElementById('subtituloCorte').innerText = estadoApp.corte;
-      document.getElementById('sintesisEjecutiva').innerHTML = estadoApp.sintesis;
     }
 
     function mostrarToast(mensaje) {
@@ -234,7 +436,6 @@
     }
 
     function renderizarDashboard() {
-      const noticias = estadoApp.noticias;
       const textoBusqueda = document.getElementById('inputBusqueda').value.toLowerCase().trim();
       const filtroZona = document.getElementById('filtroZona').value;
       const filtroEje = document.getElementById('filtroEje').value;
@@ -263,11 +464,11 @@
 
       // Renderizar barras por eje temático
       const ejes = [
-        'Gestión Institucional',
-        'Servicios y Prestaciones',
-        'Economía y Presupuesto',
-        'Normativa y Boletín Oficial',
-        'Reclamos y Conflictos'
+        'Medicamentos y Farmacias',
+        'Gestión y Finanzas OSEP',
+        'Compras y Boletín Oficial',
+        'Hospitales El Carmen y Fleming',
+        'Reclamos Regionales'
       ];
       const maxCantidad = Math.max(1, ...ejes.map(e => noticias.filter(n => n.eje === e).length));
       const contenedorBarras = document.getElementById('contenedorBarrasEjes');
@@ -295,7 +496,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="py-10 text-center text-slate-500">
-              No hay notas cargadas o no coinciden con los filtros seleccionados. Usá el botón "Agregar nota" para comenzar.
+              No se encontraron notas con los filtros seleccionados.
             </td>
           </tr>
         `;
@@ -325,16 +526,11 @@
     }
 
     function eliminarNota(id) {
-      estadoApp.noticias = estadoApp.noticias.filter(n => n.id !== id);
+      noticias = noticias.filter(n => n.id !== id);
       guardarEstado();
       renderizarDashboard();
       mostrarToast('Registro eliminado del reporte');
     }
-
-    // Guardar cambios al editar cualquier texto editable
-    ['etiquetaOrganismo', 'subtituloNavbar', 'tituloReporte', 'subtituloCorte', 'sintesisEjecutiva'].forEach(id => {
-      document.getElementById(id).addEventListener('blur', guardarEstado);
-    });
 
     // Eventos de filtros
     ['inputBusqueda', 'filtroZona', 'filtroEje', 'filtroTono'].forEach(id => {
@@ -342,75 +538,9 @@
       document.getElementById(id).addEventListener('change', renderizarDashboard);
     });
 
-    // Botón nuevo reporte en blanco (sin confirm() nativo)
-    let confirmarLimpieza = false;
-    document.getElementById('btnLimpiarReporte').addEventListener('click', (e) => {
-      const btn = e.currentTarget;
-      if (!confirmarLimpieza) {
-        confirmarLimpieza = true;
-        btn.textContent = '¿Confirmar vaciar notas?';
-        btn.classList.add('bg-rose-600', 'text-white');
-        setTimeout(() => {
-          confirmarLimpieza = false;
-          btn.textContent = 'Nuevo reporte en blanco';
-          btn.classList.remove('bg-rose-600', 'text-white');
-        }, 3500);
-        return;
-      }
-      confirmarLimpieza = false;
-      btn.textContent = 'Nuevo reporte en blanco';
-      btn.classList.remove('bg-rose-600', 'text-white');
-      estadoApp.noticias = [];
-      guardarEstado();
-      renderizarDashboard();
-      mostrarToast('Reporte vaciado. Listo para cargar notas nuevas');
-    });
-
-    // Exportar archivo JSON para compartir con el equipo
-    document.getElementById('btnExportarJson').addEventListener('click', () => {
-      guardarEstado();
-      const blob = new Blob([JSON.stringify(estadoApp, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const fechaSlug = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `reporte-medios-${fechaSlug}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      mostrarToast('Archivo JSON descargado');
-    });
-
-    // Importar archivo JSON
-    document.getElementById('inputImportarJson').addEventListener('change', (e) => {
-      const archivo = e.target.files[0];
-      if (!archivo) return;
-      const lector = new FileReader();
-      lector.onload = (ev) => {
-        try {
-          const cargado = JSON.parse(ev.target.result);
-          if (Array.isArray(cargado.noticias)) {
-            estadoApp = cargado;
-            aplicarTextosGuardados();
-            guardarEstado();
-            renderizarDashboard();
-            mostrarToast('Reporte cargado correctamente');
-          } else {
-            mostrarToast('El archivo no tiene un formato válido');
-          }
-        } catch (err) {
-          mostrarToast('Error al leer el archivo JSON');
-        }
-      };
-      lector.readAsText(archivo);
-      e.target.value = '';
-    });
-
     // Modal agregar nota
     const modal = document.getElementById('modalAgregar');
     document.getElementById('btnNuevoRegistro').addEventListener('click', () => {
-      const hoy = new Date();
-      const fechaHoy = `${String(hoy.getDate()).padStart(2, '0')}/${String(hoy.getMonth() + 1).padStart(2, '0')}/${hoy.getFullYear()}`;
-      document.getElementById('formFecha').value = fechaHoy;
       modal.classList.remove('hidden');
     });
     ['btnCerrarModal', 'btnCancelarModal'].forEach(id => {
@@ -432,23 +562,23 @@
         detalle: document.getElementById('formDetalle').value.trim(),
         url: document.getElementById('formUrl').value.trim()
       };
-      estadoApp.noticias.unshift(nueva);
+      noticias.unshift(nueva);
       guardarEstado();
       renderizarDashboard();
       e.target.reset();
+      document.getElementById('formFecha').value = '10/12/2026';
       modal.classList.add('hidden');
       mostrarToast('Nota agregada correctamente al reporte');
     });
 
-    // Copiar reporte en texto listo para WhatsApp o Mail
+    // Copiar reporte en texto listo para WhatsApp o Mail (usando execCommand por compatibilidad iFrame)
     document.getElementById('btnExportarResumen').addEventListener('click', () => {
-      const organismo = document.getElementById('etiquetaOrganismo').innerText.trim();
       const titulo = document.getElementById('tituloReporte').innerText.trim();
       const corte = document.getElementById('subtituloCorte').innerText.trim();
       const sintesis = document.getElementById('sintesisEjecutiva').innerText.trim();
-      const listado = estadoApp.noticias.map(n => `• [${n.fecha}] ${n.medio} (${n.eje}): ${n.titular}`).join('\n');
+      const listado = noticias.map(n => `• [${n.fecha}] ${n.medio} (${n.eje}): ${n.titular}`).join('\n');
 
-      const textoFinal = `[${organismo}]\n${titulo}\n${corte}\n\nSÍNTESIS:\n${sintesis}\n\nDETALLE DE COBERTURA (${estadoApp.noticias.length} notas):\n${listado}`;
+      const textoFinal = `${titulo}\n${corte}\n\nSÍNTESIS:\n${sintesis}\n\nDETALLE DE COBERTURA (${noticias.length} notas):\n${listado}`;
 
       const areaTemporal = document.createElement('textarea');
       areaTemporal.value = textoFinal;
@@ -456,7 +586,7 @@
       areaTemporal.select();
       try {
         document.execCommand('copy');
-        mostrarToast('Reporte copiado al portapapeles');
+        mostrarToast('Reporte copiado al portapapeles (listo para WhatsApp/Email)');
       } catch (err) {
         mostrarToast('No se pudo copiar automáticamente');
       }
@@ -464,10 +594,7 @@
     });
 
     // Inicializar al cargar
-    window.addEventListener('DOMContentLoaded', () => {
-      aplicarTextosGuardados();
-      renderizarDashboard();
-    });
+    window.addEventListener('DOMContentLoaded', renderizarDashboard);
   </script>
 </body>
 </html>
